@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        .todo-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .todo-item.completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+        .actions {
+            margin-top: 20px;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Todo List</h1>
+    
+    <a href="{% url 'todo:todo_create' %}" class="btn">Create New Todo</a>
+    
+    <div class="actions">
+        {% for todo in todos %}
+        <div class="todo-item {% if todo.completed %}completed{% endif %}">
+            <h3>{{ todo.title }}</h3>
+            <p>{{ todo.description|truncatewords:20 }}</p>
+            <p><small>Created: {{ todo.created_at|date:"M d, Y H:i" }}</small></p>
+            <a href="{% url 'todo:todo_detail' todo.pk %}">View</a>
+            <a href="{% url 'todo:todo_update' todo.pk %}">Edit</a>
+            <a href="{% url 'todo:todo_delete' todo.pk %}">Delete</a>
+        </div>
+        {% empty %}
+        <p>No todos yet. <a href="{% url 'todo:todo_create' %}">Create one!</a></p>
+        {% endfor %}
+    </div>
+</body>
+</html>
+
